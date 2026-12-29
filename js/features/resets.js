@@ -1,6 +1,6 @@
 const RESETS = {
     prestige: {
-        get require() { return player.total_fish.gte(1e36) }, 
+        get require() { return player.total_fish.gte(1e1) }, 
         reset(force) {
             if (!force) {
                 gainCurrency('prestige',tmp.currency_gain.prestige)
@@ -13,13 +13,13 @@ const RESETS = {
         doReset() {
             player.fish = E(1)
             player.total_fish = E(0)
-            player.shark_level = E(0)
+            player.shark_level = E(90)
 
             resetSharkUpgrades('s1','s2','s3','s4')
         },
     },
     core: {
-        get require() { return player.prestige.total.gte('e450') }, 
+        get require() { return player.prestige.total.gte('e10') }, 
         reset(force) {
             if (!force) {
                 gainCurrency('core',tmp.currency_gain.core)
@@ -32,8 +32,8 @@ const RESETS = {
             this.doReset()
         },
         doReset() {
-            player.prestige.total = E(0)
-            player.prestige.shards = E(0)
+            player.prestige.total = E(1e100)
+            player.prestige.shards = E(1e90)
 
             resetSharkUpgrades('p1','p2','p3')
             if (!hasResearch("c1")) resetResearch('p3','e1','e2')
