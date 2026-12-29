@@ -1,7 +1,7 @@
 const EXPLORE = [
     {
         resource: "coral",
-        level_req: 110,
+        level_req: 1,
         maxDepth: 10935,
 
         effect(r,d) {
@@ -21,14 +21,14 @@ const EXPLORE = [
             [l=>Decimal.pow(10, l.scale(1e8,2,"ME2").div(tmp.explore_MP).pow(1.2)).mul(1e6), x=>x.div(1e6).log10().root(1.2).mul(tmp.explore_MP).scale(1e8,2,"ME2",true).floor().add(1)]
         ],
 
-        fish_req: E('1e135'),
+        fish_req: E('1e40'),
 
         milestone: [
             100, 250, 1000, 5000, 10935
         ],
     },{
         resource: "ice",
-        level_req: 130,
+        level_req: 100,
         maxDepth: 5450,
 
         effect(r,d) {
