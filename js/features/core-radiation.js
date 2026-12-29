@@ -25,7 +25,7 @@ const CORE_RAD = {
     },
 
     limit() {
-        let x = Decimal.mul(this.limitIncrease(),1e6).div(simpleResearchEffect("c6"))
+        let x = Decimal.mul(this.limitIncrease(),1e200).div(simpleResearchEffect("c6"))
 
         if (hasDepthMilestone(4,0)) x = x.div(1e3)
 
